@@ -10,33 +10,175 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedGerenciaRouteImport } from './routes/_authenticated/_gerencia'
+import { Route as AuthenticatedMoradorRouteImport } from './routes/_authenticated/_morador'
+import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated/perfil'
+import { Route as AuthenticatedGerenciaAgendaGeralRouteImport } from './routes/_authenticated/_gerencia/agenda-geral'
+import { Route as AuthenticatedGerenciaOcorrenciasRouteImport } from './routes/_authenticated/_gerencia/ocorrencias'
+import { Route as AuthenticatedGerenciaPainelRouteImport } from './routes/_authenticated/_gerencia/painel'
+import { Route as AuthenticatedGerenciaScannerRouteImport } from './routes/_authenticated/_gerencia/scanner'
+import { Route as AuthenticatedMoradorAgendaRouteImport } from './routes/_authenticated/_morador/agenda'
+import { Route as AuthenticatedMoradorInicioRouteImport } from './routes/_authenticated/_morador/inicio'
+import { Route as AuthenticatedMoradorReservasRouteImport } from './routes/_authenticated/_morador/reservas'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedGerenciaRoute = AuthenticatedGerenciaRouteImport.update({
+  id: '/_gerencia',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedMoradorRoute = AuthenticatedMoradorRouteImport.update({
+  id: '/_morador',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedPerfilRoute = AuthenticatedPerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedGerenciaAgendaGeralRoute =
+  AuthenticatedGerenciaAgendaGeralRouteImport.update({
+    id: '/agenda-geral',
+    path: '/agenda-geral',
+    getParentRoute: () => AuthenticatedGerenciaRoute,
+  } as any)
+const AuthenticatedGerenciaOcorrenciasRoute =
+  AuthenticatedGerenciaOcorrenciasRouteImport.update({
+    id: '/ocorrencias',
+    path: '/ocorrencias',
+    getParentRoute: () => AuthenticatedGerenciaRoute,
+  } as any)
+const AuthenticatedGerenciaPainelRoute =
+  AuthenticatedGerenciaPainelRouteImport.update({
+    id: '/painel',
+    path: '/painel',
+    getParentRoute: () => AuthenticatedGerenciaRoute,
+  } as any)
+const AuthenticatedGerenciaScannerRoute =
+  AuthenticatedGerenciaScannerRouteImport.update({
+    id: '/scanner',
+    path: '/scanner',
+    getParentRoute: () => AuthenticatedGerenciaRoute,
+  } as any)
+const AuthenticatedMoradorAgendaRoute =
+  AuthenticatedMoradorAgendaRouteImport.update({
+    id: '/agenda',
+    path: '/agenda',
+    getParentRoute: () => AuthenticatedMoradorRoute,
+  } as any)
+const AuthenticatedMoradorInicioRoute =
+  AuthenticatedMoradorInicioRouteImport.update({
+    id: '/inicio',
+    path: '/inicio',
+    getParentRoute: () => AuthenticatedMoradorRoute,
+  } as any)
+const AuthenticatedMoradorReservasRoute =
+  AuthenticatedMoradorReservasRouteImport.update({
+    id: '/reservas',
+    path: '/reservas',
+    getParentRoute: () => AuthenticatedMoradorRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/perfil': typeof AuthenticatedPerfilRoute
+  '/agenda-geral': typeof AuthenticatedGerenciaAgendaGeralRoute
+  '/ocorrencias': typeof AuthenticatedGerenciaOcorrenciasRoute
+  '/painel': typeof AuthenticatedGerenciaPainelRoute
+  '/scanner': typeof AuthenticatedGerenciaScannerRoute
+  '/agenda': typeof AuthenticatedMoradorAgendaRoute
+  '/inicio': typeof AuthenticatedMoradorInicioRoute
+  '/reservas': typeof AuthenticatedMoradorReservasRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/perfil': typeof AuthenticatedPerfilRoute
+  '/agenda-geral': typeof AuthenticatedGerenciaAgendaGeralRoute
+  '/ocorrencias': typeof AuthenticatedGerenciaOcorrenciasRoute
+  '/painel': typeof AuthenticatedGerenciaPainelRoute
+  '/scanner': typeof AuthenticatedGerenciaScannerRoute
+  '/agenda': typeof AuthenticatedMoradorAgendaRoute
+  '/inicio': typeof AuthenticatedMoradorInicioRoute
+  '/reservas': typeof AuthenticatedMoradorReservasRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/_gerencia': typeof AuthenticatedGerenciaRouteWithChildren
+  '/_authenticated/_morador': typeof AuthenticatedMoradorRouteWithChildren
+  '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
+  '/_authenticated/_gerencia/agenda-geral': typeof AuthenticatedGerenciaAgendaGeralRoute
+  '/_authenticated/_gerencia/ocorrencias': typeof AuthenticatedGerenciaOcorrenciasRoute
+  '/_authenticated/_gerencia/painel': typeof AuthenticatedGerenciaPainelRoute
+  '/_authenticated/_gerencia/scanner': typeof AuthenticatedGerenciaScannerRoute
+  '/_authenticated/_morador/agenda': typeof AuthenticatedMoradorAgendaRoute
+  '/_authenticated/_morador/inicio': typeof AuthenticatedMoradorInicioRoute
+  '/_authenticated/_morador/reservas': typeof AuthenticatedMoradorReservasRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/reset-password'
+    | '/perfil'
+    | '/agenda-geral'
+    | '/ocorrencias'
+    | '/painel'
+    | '/scanner'
+    | '/agenda'
+    | '/inicio'
+    | '/reservas'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/reset-password'
+    | '/perfil'
+    | '/agenda-geral'
+    | '/ocorrencias'
+    | '/painel'
+    | '/scanner'
+    | '/agenda'
+    | '/inicio'
+    | '/reservas'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/reset-password'
+    | '/_authenticated/_gerencia'
+    | '/_authenticated/_morador'
+    | '/_authenticated/perfil'
+    | '/_authenticated/_gerencia/agenda-geral'
+    | '/_authenticated/_gerencia/ocorrencias'
+    | '/_authenticated/_gerencia/painel'
+    | '/_authenticated/_gerencia/scanner'
+    | '/_authenticated/_morador/agenda'
+    | '/_authenticated/_morador/inicio'
+    | '/_authenticated/_morador/reservas'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +190,147 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/_gerencia': {
+      id: '/_authenticated/_gerencia'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedGerenciaRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/_morador': {
+      id: '/_authenticated/_morador'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedMoradorRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/perfil': {
+      id: '/_authenticated/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof AuthenticatedPerfilRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/_gerencia/agenda-geral': {
+      id: '/_authenticated/_gerencia/agenda-geral'
+      path: '/agenda-geral'
+      fullPath: '/agenda-geral'
+      preLoaderRoute: typeof AuthenticatedGerenciaAgendaGeralRouteImport
+      parentRoute: typeof AuthenticatedGerenciaRoute
+    }
+    '/_authenticated/_gerencia/ocorrencias': {
+      id: '/_authenticated/_gerencia/ocorrencias'
+      path: '/ocorrencias'
+      fullPath: '/ocorrencias'
+      preLoaderRoute: typeof AuthenticatedGerenciaOcorrenciasRouteImport
+      parentRoute: typeof AuthenticatedGerenciaRoute
+    }
+    '/_authenticated/_gerencia/painel': {
+      id: '/_authenticated/_gerencia/painel'
+      path: '/painel'
+      fullPath: '/painel'
+      preLoaderRoute: typeof AuthenticatedGerenciaPainelRouteImport
+      parentRoute: typeof AuthenticatedGerenciaRoute
+    }
+    '/_authenticated/_gerencia/scanner': {
+      id: '/_authenticated/_gerencia/scanner'
+      path: '/scanner'
+      fullPath: '/scanner'
+      preLoaderRoute: typeof AuthenticatedGerenciaScannerRouteImport
+      parentRoute: typeof AuthenticatedGerenciaRoute
+    }
+    '/_authenticated/_morador/agenda': {
+      id: '/_authenticated/_morador/agenda'
+      path: '/agenda'
+      fullPath: '/agenda'
+      preLoaderRoute: typeof AuthenticatedMoradorAgendaRouteImport
+      parentRoute: typeof AuthenticatedMoradorRoute
+    }
+    '/_authenticated/_morador/inicio': {
+      id: '/_authenticated/_morador/inicio'
+      path: '/inicio'
+      fullPath: '/inicio'
+      preLoaderRoute: typeof AuthenticatedMoradorInicioRouteImport
+      parentRoute: typeof AuthenticatedMoradorRoute
+    }
+    '/_authenticated/_morador/reservas': {
+      id: '/_authenticated/_morador/reservas'
+      path: '/reservas'
+      fullPath: '/reservas'
+      preLoaderRoute: typeof AuthenticatedMoradorReservasRouteImport
+      parentRoute: typeof AuthenticatedMoradorRoute
+    }
   }
 }
 
+interface AuthenticatedGerenciaRouteChildren {
+  AuthenticatedGerenciaAgendaGeralRoute: typeof AuthenticatedGerenciaAgendaGeralRoute
+  AuthenticatedGerenciaOcorrenciasRoute: typeof AuthenticatedGerenciaOcorrenciasRoute
+  AuthenticatedGerenciaPainelRoute: typeof AuthenticatedGerenciaPainelRoute
+  AuthenticatedGerenciaScannerRoute: typeof AuthenticatedGerenciaScannerRoute
+}
+
+const AuthenticatedGerenciaRouteChildren: AuthenticatedGerenciaRouteChildren = {
+  AuthenticatedGerenciaAgendaGeralRoute: AuthenticatedGerenciaAgendaGeralRoute,
+  AuthenticatedGerenciaOcorrenciasRoute: AuthenticatedGerenciaOcorrenciasRoute,
+  AuthenticatedGerenciaPainelRoute: AuthenticatedGerenciaPainelRoute,
+  AuthenticatedGerenciaScannerRoute: AuthenticatedGerenciaScannerRoute,
+}
+
+const AuthenticatedGerenciaRouteWithChildren =
+  AuthenticatedGerenciaRoute._addFileChildren(
+    AuthenticatedGerenciaRouteChildren,
+  )
+
+interface AuthenticatedMoradorRouteChildren {
+  AuthenticatedMoradorAgendaRoute: typeof AuthenticatedMoradorAgendaRoute
+  AuthenticatedMoradorInicioRoute: typeof AuthenticatedMoradorInicioRoute
+  AuthenticatedMoradorReservasRoute: typeof AuthenticatedMoradorReservasRoute
+}
+
+const AuthenticatedMoradorRouteChildren: AuthenticatedMoradorRouteChildren = {
+  AuthenticatedMoradorAgendaRoute: AuthenticatedMoradorAgendaRoute,
+  AuthenticatedMoradorInicioRoute: AuthenticatedMoradorInicioRoute,
+  AuthenticatedMoradorReservasRoute: AuthenticatedMoradorReservasRoute,
+}
+
+const AuthenticatedMoradorRouteWithChildren =
+  AuthenticatedMoradorRoute._addFileChildren(AuthenticatedMoradorRouteChildren)
+
+interface AuthenticatedRouteChildren {
+  AuthenticatedGerenciaRoute: typeof AuthenticatedGerenciaRouteWithChildren
+  AuthenticatedMoradorRoute: typeof AuthenticatedMoradorRouteWithChildren
+  AuthenticatedPerfilRoute: typeof AuthenticatedPerfilRoute
+}
+
+const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedGerenciaRoute: AuthenticatedGerenciaRouteWithChildren,
+  AuthenticatedMoradorRoute: AuthenticatedMoradorRouteWithChildren,
+  AuthenticatedPerfilRoute: AuthenticatedPerfilRoute,
+}
+
+const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
+  AuthenticatedRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

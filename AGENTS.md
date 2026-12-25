@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Web app only (TanStack Start + Lovable Cloud), installable through the manifest; no service worker. Why: the brief asks for a mobile-first PWA.
+- Roles live in `public.user_roles`, never on `profiles`; check them with `is_staff` / `has_role`. Why: prevents privilege escalation.
+- Reservations, QR tokens, check-ins and infractions are written only through `SECURITY DEFINER` database functions (`create_reservation`, `cancel_reservation`, `generate_qr_token`, `validate_qr_checkin`, `register_infraction`); the client has no direct write grant on those tables. Why: keeps conflict, window and idempotency rules atomic.
+- Residents read area availability only through `get_availability`, which returns time ranges and `is_mine`. Why: no PII of other residents may reach the client.
+- Signed-in screens live under `src/routes/_authenticated/` with `ssr: false`; resident screens under `_morador`, staff screens under `_gerencia`. Data access goes through `src/lib/api.ts`, pure rules through `src/lib/florida.ts`.
+- All slot times are interpreted in `America/Sao_Paulo`.

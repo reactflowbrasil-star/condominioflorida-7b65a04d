@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798223896594,
+      "tag": "0000_condominio_florida_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798224530009,
+      "tag": "0001_restrict_table_privileges",
+      "breakpoints": true
+    }
+  ]
+}
